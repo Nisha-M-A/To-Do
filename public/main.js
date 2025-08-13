@@ -14,22 +14,24 @@ function createTaskElement(task) {
         li.style.fontWeight = "bold";
         li.style.fontSize = "19px";
         li.style.cursor = "pointer";
+        li.style.position = "relative";
         
         let trashIcon = document.createElement('i');
         trashIcon.className = 'fa-solid fa-trash';
-    li.appendChild(trashIcon);
+        li.appendChild(trashIcon);
         trashIcon.style.textDecoration = "none";
 
-        li.addEventListener('click', (e) => {
+        li.addEventListener('click', () => {
             if (li.style.textDecoration === "line-through") {
                 li.style.textDecoration = "none";
                 li.classList.remove("element");
             }
             else {
-                li.style.textDecoration = "line-through";
-                e.target.classList.toggle("element");      
+                li.style.textDecoration = "line-through";  
+                li.classList.add("element");
             }
         })
+        listcontent.appendChild(li);
 
             trashIcon.addEventListener('click', (e) => {
         e.stopPropagation();
@@ -39,7 +41,6 @@ function createTaskElement(task) {
                 li.remove();
             });
     });
-        listcontent.appendChild(li);
 };
 function addtask() {
     if (box.value === '') {

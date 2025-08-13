@@ -99,7 +99,7 @@ ul li{
     list-style: none;
     margin-top:0.25rem;
     border:1.5px solid grey;
-    padding-right:0.9rem;
+    padding-right:7rem;
     border-radius:5px;
     display:flex;
     align-items: center;
@@ -110,6 +110,9 @@ ul li{
     box-sizing: border-box;
     border:none;
     padding-left: 2.5rem;
+    position: relative;
+    max-width: 16.5rem;
+    min-width:16.5rem;
 }
 ul li::before{
     content:'';
@@ -144,9 +147,11 @@ ul li::before{
     background-image: url('./checked.png.png');
 }
 #uolist i{
-    /* color:red; */
     position:absolute;
-    right:0
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 17px;
 }
 #uolist i:hover{
     color:red;
